@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>めんどくさがり屋のための神社</title>
+    <link rel="stylesheet" href="shrine.css">
+</head>
+<body>
+    <!-- Offering area: central offering box with decors on both sides -->
+    <div class="offering-area" role="region" aria-label="賽銭のエリア">
+        <div class="decor decor-left" aria-hidden="true"></div>
+        <div class="offering-box" aria-label="賽銭箱"><span class="label"></span></div>
+        <div class="decor decor-right" aria-hidden="true"></div>
+    </div>
+
+    <!-- Omikuji boxes: slightly left and right from center -->
+    <div class="omikuji-area omikuji-left" role="region" aria-label="おみくじ（左）">
+        <div class="omikuji-box" aria-label="おみくじ">
+            <button class="omikuji-btn" id="omikuji-btn-left">おみくじを引く</button>
+        </div>
+    </div>
+    <div class="omikuji-area omikuji-right" role="region" aria-label="おみくじ（右）">
+        <div class="omikuji-box" aria-label="おみくじ">
+            <button class="omikuji-btn" id="omikuji-btn-right">おみくじを引く</button>
+        </div>
+    </div>
+    <div id="omikuji-result-text" style="display:none" ></div>
+    <button class="close_button" id="close_button" style="display:none" >✖</button>
+
+    
+    
+
+    <script src="shrine.js"></script>
+ 
+</body>
+</html>

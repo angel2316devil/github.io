@@ -1,0 +1,91 @@
+html, body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	/* Page background for shrine.html */
+	background: #000 url("images/shrine.jpg") no-repeat center center fixed;
+	background-size: cover;
+}
+
+/* Alignment variables for offering center and omikuji offsets */
+:root {
+	--offeringTop: 70%;     /* vertical center of offering area */
+	--omikujiOffset: 20vw;  /* horizontal offset from center to flank offering */
+}
+
+/* Omikuji areas placed slightly left/right from center */
+.omikuji-area {
+	position: fixed;
+	top: var(--offeringTop);
+	transform: translate(-50%, -50%);
+	z-index: 2;
+}
+.omikuji-left { left: calc(50% - var(--omikujiOffset)); }
+.omikuji-right { left: calc(50% + var(--omikujiOffset)); }
+
+.omikuji-box {
+	position: relative;
+	width: clamp(60px, 7vw, 85px); /* even smaller, keep ratio */
+	height: auto;
+	aspect-ratio: 1 / 2.2; /* width:height ratio */
+	background: linear-gradient(180deg, #b07a42 0%, #8d5f33 100%);
+	border: 6px solid #5a3a22;
+	border-radius: 8px;
+	box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transform: scale(0.65);
+	transform-origin: center;
+}
+
+.omikuji-btn {
+	font-family: "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+	writing-mode: vertical-rl; /* vertical text */
+	text-orientation: upright;
+	font-size: clamp(12px, 1.6vw, 16px);
+	letter-spacing: 0.12em;
+	color: #f8e6c2;
+	background: none;
+	border: none;
+	outline: none;
+	padding: 0; /* borderless, snug fit */
+	cursor: pointer;
+	text-shadow: 0 1px 0 rgba(0,0,0,0.35);
+}
+.omikuji-btn:hover { filter: brightness(1.06); }
+.omikuji-btn:focus-visible { outline: 2px dashed rgba(207,166,75,0.8); outline-offset: 4px; }
+
+/* Small screens: adjust positions inward */
+@media (max-width: 480px) {
+	:root { --offeringTop: 68%; --omikujiOffset: 16vw; }
+	.omikuji-box { width: 70px; }
+	.omikuji-btn { font-size: 14px; }
+}
+#omikuji-result-text{
+	/* 画面中央に固定配置 */
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1000;
+
+	/* ボックスの見た目 */
+	background-color: green;
+	padding: 10px;
+	text-align: center;
+	width: 150px;
+	height: 300px;
+
+
+}
+.close_button{
+	/* 結果ボックス内の最右上に配置 */
+	position: absolute;
+	top: 8px;
+	right: 8px;
+    
+
+}
